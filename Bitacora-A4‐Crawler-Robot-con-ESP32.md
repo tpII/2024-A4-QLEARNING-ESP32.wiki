@@ -5,9 +5,9 @@
 # Semana del 2/09
 * Se entrega el Plan de Proyecto junto con su documentación correspondiente., se definen como objetivos:
 
-1- Reestructurar y ensamblar el Robot Crawler adaptándolo de una Raspberry Pi a un ESP32.
-2- El robot debe tomar la mejor decisión al moverse utilizando el algoritmo Q-Learning.
-3- Se realizaran test unitarios para garantizar la cobertura del código en el ESP32.
+1. Reestructurar y ensamblar el Robot Crawler adaptándolo de una Raspberry Pi a un ESP32.
+2. El robot debe tomar la mejor decisión al moverse utilizando el algoritmo Q-Learning.
+3. Se realizaran test unitarios para garantizar la cobertura del código en el ESP32.
 
 ***
 # Semana del 16/09
