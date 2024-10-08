@@ -11,18 +11,19 @@
 1. Reestructurar y ensamblar el Robot Crawler adaptándolo de una Raspberry Pi a un ESP32.
 2. El robot debe tomar la mejor decisión al moverse utilizando el algoritmo Q-Learning.
 3. Se deben realizar tests unitarios para garantizar la cobertura del código en el ESP32.
+* Se determina la distribución de trabajos entre el equipo y la puesta en marcha del desarrollo del servidor, código de Q-learning y conexionado
 
 ***
 # Semana del 16/09
 * Se realiza la entrega de los materiales de parte de la cátedra para la realización del proyecto.
 * Se reconocen los componentes del hardware entregado y se realiza un análisis para determinar eventuales modificaciones en el proyecto
-* Se determina la distribución de trabajos entre el equipo y la puesta en marcha del desarrollo del servidor, código de Q-learning y conexionado
+
 
 ***
 # Semana del 23/09
 * Se determinan las tecnologías a utilizar para el desarrollo del servidor
 * Se realizaron pruebas de funcionamiento sobre el hardware entregado del proyecto original, se llegó a la conclusión de que el código no se encontraba funcionando, o no se realizaron las pruebas correctamente
-* Se siguió adelante en la implementación del algoritmo de Q-Learning para el ESP
+* Se siguió adelante en el análisis de la implementación del algoritmo de Q-Learning para el ESP
 
 ***
 # Semana del 30/09
