@@ -195,3 +195,57 @@ Se definió una estructura llamada "**encoder_t**" para almacenar el pin asociad
 Se desarrolló una función llamada "**encoder_init**" que recibe la variable de tipo "**encoder_t**" y el pin al cual se le asociará al microcontrolador.
 Se definieron las funciones "**encoder_get_count**" y "**encoder_reset_count**" para obtener y reiniciar el contador asociado al encoder que se recibe como parámetro.
 Se definió el comportamiento de la interrupción asociada al encoder "**encoder_isr_handler**" que se encarga de incrementar la variable contador asociada al mismo.
+
+Código "**encoder.h**":
+```c
+#ifndef ENCODER_H
+#define ENCODER_H
+
+#include <stdint.h>
+
+typedef struct {
+    int pin_out;
+    volatile int32_t count;
+} encoder_t;
+
+// Prototipos de funciones
+void encoder_init(encoder_t *encoder, int pin_out);
+int32_t encoder_get_count(encoder_t *encoder);
+void encoder_reset_count(encoder_t *encoder);
+void encoder_isr_handler(void *arg);
+
+#endif // ENCODER_H
+```
+
+Código "**encoder.c**"
+```c
+#include "encoder.h"
+#include "driver/gpio.h"
+
+void IRAM_ATTR encoder_isr_handler(void *arg) {
+    encoder_t *encoder = (encoder_t *)arg;
+    encoder->count++;
+}
+
+void encoder_init(encoder_t *encoder, int pin_out) {
+    encoder->pin_out = pin_out;
+    encoder->count = 0;
+    gpio_config_t io_conf = {
+        .intr_type = GPIO_INTR_POSEDGE,  //Flanco de subida
+        .mode = GPIO_MODE_INPUT,
+        .pin_bit_mask = (1ULL << pin_out),
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+    };
+    gpio_config(&io_conf);
+    gpio_install_isr_service(0);
+    gpio_isr_handler_add(pin_out, encoder_isr_handler, (void *)encoder);
+}
+
+int32_t encoder_get_count(encoder_t *encoder) {
+    return encoder->count;
+}
+
+void encoder_reset_count(encoder_t *encoder) {
+    encoder->count = 0;
+}
+```
