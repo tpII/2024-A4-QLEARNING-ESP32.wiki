@@ -126,3 +126,36 @@ void app_main(void) {
     }
 }
 
+*Se hizo el código para lograr que el ESP32 se comporte como AP, utilizando el framework ESP-IDF. Para ello, se realizó la siguiente función "wifi_init_softap" para lograr generar una red Wifi con SSID y Contraseña definidas como constantes en el código del microcontrolador.
+En el código, se utiliza el tipo de variable "wifi_config_t" para definir la configuración de la red y las funciones "esp_wifi_set_mode" para establecer el modo AP así como también la función "esp_wifi_set_config" para establecer la configuración utilizando la variable de tipo "wifi_config_t" y la posterior inicilización de la red con la función "esp_wifi_start"
+
+void wifi_init_softap() {
+    esp_netif_init();
+    esp_event_loop_create_default();
+    esp_netif_create_default_wifi_ap();
+
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    esp_wifi_init(&cfg);
+
+    wifi_config_t wifi_config = {
+        .ap = {
+            .ssid = AP_SSID,
+            .ssid_len = strlen(AP_SSID),
+            .password = AP_PASSWORD,
+            .max_connection = MAX_STA_CONN,
+            .authmode = WIFI_AUTH_WPA_WPA2_PSK,
+        },
+    };
+
+    if (strlen(AP_PASSWORD) == 0) {
+        wifi_config.ap.authmode = WIFI_AUTH_OPEN;
+    }
+
+    esp_wifi_set_mode(WIFI_MODE_AP);
+    esp_wifi_set_config(ESP_IF_WIFI_AP, &wifi_config);
+    esp_wifi_start();
+
+    printf("Punto de acceso inicializado: SSID:%s\n", AP_SSID);
+}
+
+*Se probaron los encoders utilizando el framework ESP-IDF
