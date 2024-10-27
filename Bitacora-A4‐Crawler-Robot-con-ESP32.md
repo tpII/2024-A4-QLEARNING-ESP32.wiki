@@ -190,4 +190,8 @@ void http_post(const char *url, const char *post_data) {
 ```
 
 
-* Se probaron los encoders utilizando el framework ESP-IDF
+* Se probaron los encoders utilizando el framework ESP-IDF. Para ello, se hizo un código que pueda ser capaz de interpretar la detección de un objeto por parte del infrarrojo del sensor como una interrupción en el microcontrolador, con el objetivo de incrementar una variable contador y poder analizar su correcto funcionamiento. 
+Se definió una estructura llamada "**encoder_t**" para almacenar el pin asociado al encoder en el microcontrolador y la variable contador del mismo.
+Se desarrolló una función llamada "**encoder_init**" que recibe la variable de tipo "**encoder_t**" y el pin al cual se le asociará al microcontrolador.
+Se definieron las funciones "**encoder_get_count**" y "**encoder_reset_count**" para obtener y reiniciar el contador asociado al encoder que se recibe como parámetro.
+Se definió el comportamiento de la interrupción asociada al encoder "**encoder_isr_handler**" que se encarga de incrementar la variable contador asociada al mismo.
