@@ -92,6 +92,7 @@ void servo_init(void) {
     ledc_channel_config(&ledc_channel);
 }
 
+// Función que posiciona el servo en el angulo dado
 void set_servo_position(uint32_t pulse_width, int angle) {
     uint32_t duty_cycle = (pulse_width * 65535) / 20000;
     ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, duty_cycle);
@@ -111,7 +112,7 @@ void app_main(void) {
             vTaskDelay(pdMS_TO_TICKS(DELAY_MS));
         }
         
-        vTaskDelay(pdMS_TO_TICKS(2000));
+        vTaskDelay(pdMS_TO_TICKS(2000)); //Espera 2 segundos
         
         // Barrido de 180° a 0°
         printf("Barrido de 180° a 0°\n");
