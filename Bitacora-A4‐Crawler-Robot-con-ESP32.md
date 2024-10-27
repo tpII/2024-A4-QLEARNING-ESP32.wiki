@@ -127,8 +127,8 @@ void app_main(void) {
 }
 ```
 
-* Se hizo el código para lograr que el ESP32 se comporte como AP, utilizando el framework ESP-IDF. Para ello, se realizó la siguiente función "wifi_init_softap" para lograr generar una red Wifi con SSID y Contraseña definidas como constantes en el código del microcontrolador.
-En el código, se utiliza el tipo de variable "wifi_config_t" para definir la configuración de la red y las funciones "esp_wifi_set_mode" para establecer el modo AP así como también la función "esp_wifi_set_config" para establecer la configuración utilizando la variable de tipo "wifi_config_t" y la posterior inicilización de la red con la función "esp_wifi_start"
+* Se hizo el código para lograr que el **ESP32** se comporte como **AP**, utilizando el framework **ESP-IDF**. Para ello, se realizó la siguiente función "**wifi_init_softap**" para lograr generar una red Wifi con SSID y Contraseña definidas como constantes en el código del microcontrolador.
+En el código, se utiliza el tipo de variable "**wifi_config_t**" para definir la configuración de la red y las funciones "**esp_wifi_set_mode**" para establecer el modo AP así como también la función "**esp_wifi_set_config**" para establecer la configuración utilizando la variable de tipo "**wifi_config_t**" y la posterior inicilización de la red con la función "**esp_wifi_start**"
 
 El código ejecutado es:
 ```c
@@ -162,7 +162,7 @@ void wifi_init_softap() {
 }
 
 ```
-* Se realizó una función para realizar una solicitud HTTP de tipo POST al servidor destino que utilizaremos.
+* Se realizó una función para realizar una **solicitud HTTP** de tipo **POST** al servidor destino que utilizaremos, utilizando el framework **ESP-IDF**.
 Para iniciar la sesión HTTP entre el cliente (ESP32) y el servidor (Notebook), se utiliza la función "**esp_http_client_init**". Tras ello, se establece el tipo de método HTTP (POST) y los datos a ser enviados. Para realizar la transferencia del dato por medio de HTTP, se utiliza la función "**esp_http_client_perform**". Luego, cierra la sesión HTTP utilizando la función "**esp_http_client_cleanup**".
 
 ```c
