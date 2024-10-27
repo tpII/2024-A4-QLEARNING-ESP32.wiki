@@ -125,10 +125,13 @@ void app_main(void) {
         vTaskDelay(pdMS_TO_TICKS(2000));
     }
 }
+```
 
-*Se hizo el código para lograr que el ESP32 se comporte como AP, utilizando el framework ESP-IDF. Para ello, se realizó la siguiente función "wifi_init_softap" para lograr generar una red Wifi con SSID y Contraseña definidas como constantes en el código del microcontrolador.
+* Se hizo el código para lograr que el ESP32 se comporte como AP, utilizando el framework ESP-IDF. Para ello, se realizó la siguiente función "wifi_init_softap" para lograr generar una red Wifi con SSID y Contraseña definidas como constantes en el código del microcontrolador.
 En el código, se utiliza el tipo de variable "wifi_config_t" para definir la configuración de la red y las funciones "esp_wifi_set_mode" para establecer el modo AP así como también la función "esp_wifi_set_config" para establecer la configuración utilizando la variable de tipo "wifi_config_t" y la posterior inicilización de la red con la función "esp_wifi_start"
 
+El código ejecutado es:
+```c
 void wifi_init_softap() {
     esp_netif_init();
     esp_event_loop_create_default();
@@ -158,4 +161,31 @@ void wifi_init_softap() {
     printf("Punto de acceso inicializado: SSID:%s\n", AP_SSID);
 }
 
-*Se probaron los encoders utilizando el framework ESP-IDF
+```
+*Se realizó una función para realizar una solicitud HTTP de tipo POST al servidor destino que utilizaremos.
+
+```c
+void http_post(const char *url, const char *post_data) {
+    esp_http_client_config_t config = {
+        .url = url,
+        .event_handler = http_event_handler,
+    };
+    esp_http_client_handle_t client = esp_http_client_init(&config);
+
+    esp_http_client_set_method(client, HTTP_METHOD_POST);
+    esp_http_client_set_post_field(client, post_data, strlen(post_data));
+
+    esp_err_t err = esp_http_client_perform(client);
+    if (err == ESP_OK) {
+        printf("POST enviado con éxito, código de respuesta: %d\n", 
+               esp_http_client_get_status_code(client));
+    } else {
+        printf("Error en el POST: %s\n", esp_err_to_name(err));
+    }
+
+    esp_http_client_cleanup(client);
+}
+```
+
+
+* Se probaron los encoders utilizando el framework ESP-IDF
