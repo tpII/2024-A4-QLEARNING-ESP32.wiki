@@ -252,4 +252,5 @@ void encoder_reset_count(encoder_t *encoder) {
 
 ***
 # Semana del 28/10
+* Se está trabajando en el código que controla la posición de los servos para lo que seria el hombro y el codo de brazo del robot
 * 
