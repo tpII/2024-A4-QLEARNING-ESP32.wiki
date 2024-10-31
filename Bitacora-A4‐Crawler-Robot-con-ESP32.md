@@ -249,3 +249,7 @@ void encoder_reset_count(encoder_t *encoder) {
     encoder->count = 0;
 }
 ```
+
+***
+# Semana del 28/10
+* 
