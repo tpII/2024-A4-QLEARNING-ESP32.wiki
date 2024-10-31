@@ -252,5 +252,6 @@ void encoder_reset_count(encoder_t *encoder) {
 
 ***
 # Semana del 28/10
-* Se está trabajando en el código que controla la posición de los servos para lo que seria el hombro y el codo de brazo del robot
+* Se está trabajando en el código que controla la posición de los servos para lo que seria el hombro y el codo de brazo del robot. Como problema aquí se presentó la pregunta de cuanto es el ángulo de movimiento de cada servo y de que valores de ángulos son lo correctos para los limites de movimiento. 
+Hasta el 31/10 no se a podido probar el código desarrollado a raíz de que se quebró la pieza de agarre al chasis del robot. Esta pieza ya fue respuesta
 * 
