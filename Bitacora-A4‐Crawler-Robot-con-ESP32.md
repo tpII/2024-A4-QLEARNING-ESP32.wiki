@@ -254,4 +254,62 @@ void encoder_reset_count(encoder_t *encoder) {
 # Semana del 28/10
 * Se está trabajando en el código que controla la posición de los servos para lo que seria el hombro y el codo de brazo del robot. Como problema aquí se presentó la pregunta de cuanto es el ángulo de movimiento de cada servo y de que valores de ángulos son lo correctos para los limites de movimiento. 
 Hasta el 31/10 no se a podido probar el código desarrollado a raíz de que se quebró la pieza de agarre al chasis del robot. Esta pieza ya fue respuesta
-* 
+
+# Semana del 11/11
+* Se realizaron las pruebas físicas del código de los encoders para validar que el código realizado funciona como debe.
+* Se realizo la prueba de la generación de la red WiFi por parte del ESP32 y de la conexión de dispositivos a la misma.
+* Se grabó un video demostrando como funcionan los encoders y como detectan la interrupción en sus sensores. (A adjuntar en próximo informe)
+* Se desarrolló el código para que los encoders colocados en cuadratura puedan detectar la dirección de movimiento (hacia delante o atrás) del robot crawler.
+
+**encoder.h**
+
+Para detectar el estado del movimiento, se definió la siguiente estructura:
+```c
+typedef enum {
+    DIRECTION_STOPPED = 0,     // Sin movimiento
+    DIRECTION_FORWARD = 1,     // Movimiento hacia adelante
+    DIRECTION_BACKWARD = -1    // Movimiento hacia atrás
+} direction_t;
+```
+
+Además, se modificó la estructura encargada de almacenar la información de cada encoder para agregar el momento del último pulso detectado.
+```c
+typedef struct {
+    int pin_out;               // Pin de salida con interrupción
+    volatile int32_t count;    // Contador de pulsos
+    volatile int64_t last_pulse_time;  // Marca de tiempo del último pulso
+} encoder_t;
+```
+
+**encoder.c**
+Se modificó a gran escala el código del gestor de interrupciones para que, al momento de detectar una interrupción en un encoder, pueda definir el estado en el que se encuentra el crawler.
+Además, se agregó una función para retornar la dirección de movimiento actual del crawler. get_movement_direction
+```c
+static volatile direction_t movement_direction = DIRECTION_STOPPED;
+void encoder_isr_handler(void *arg) {
+    encoder_t *encoder = (encoder_t *)arg;
+    int64_t now = esp_timer_get_time();  // Marca de tiempo en microsegundos
+    encoder->count++;  // Incrementar el contador de pulsos
+    encoder->last_pulse_time = now;
+
+    // Comparar tiempos para determinar la dirección
+    if (encoder->pin_out == ENCODER1_OUT) {  // Encoder 1
+        encoder1_last_time = now;
+        if (encoder1_last_time > encoder2_last_time) {
+            movement_direction = DIRECTION_FORWARD;
+        } else if (encoder1_last_time < encoder2_last_time) {
+            movement_direction = DIRECTION_BACKWARD;
+        }
+    } else if (encoder->pin_out == ENCODER2_OUT) {  // Encoder 2
+        encoder2_last_time = now;
+        if (encoder2_last_time > encoder1_last_time) {
+            movement_direction = DIRECTION_BACKWARD;
+        } else if (encoder2_last_time < encoder1_last_time) {
+            movement_direction = DIRECTION_FORWARD;
+        }
+    }
+}
+direction_t get_movement_direction() {
+    return movement_direction;
+}
+```
