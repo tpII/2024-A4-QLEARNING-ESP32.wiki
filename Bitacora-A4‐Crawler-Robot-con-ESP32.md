@@ -313,3 +313,12 @@ direction_t get_movement_direction() {
     return movement_direction;
 }
 ```
+***
+# Semana del 18/11
+* 
+
+***
+# Semana del 25/11
+* 
+
+***
