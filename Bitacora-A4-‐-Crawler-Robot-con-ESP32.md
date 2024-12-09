@@ -444,3 +444,7 @@ direction_t get_movement_direction() {
 * 
 
 ***
+# Semana del 02/12
+* 
+
+***
