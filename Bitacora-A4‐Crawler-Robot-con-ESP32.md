@@ -255,6 +255,22 @@ void encoder_reset_count(encoder_t *encoder) {
 * Se está trabajando en el código que controla la posición de los servos para lo que seria el hombro y el codo de brazo del robot. Como problema aquí se presentó la pregunta de cuanto es el ángulo de movimiento de cada servo y de que valores de ángulos son lo correctos para los limites de movimiento. 
 Hasta el 31/10 no se a podido probar el código desarrollado a raíz de que se quebró la pieza de agarre al chasis del robot. Esta pieza ya fue respuesta
 
+Por otra parte, se realizó la lógica de implementación del algoritmo Q, realizando una simulación que permite visualizar la ejecución del algoritmo en el ESP, pero sin tener en cuenta parametros de hardware reales (encoder y servos)
+Se incluyen las bibliotecas necesarias para la funcionalidad del ESP32 y se definen constantes que representan el número de estados y acciones, así como los límites de movimiento de los servos.
+```
+#include <stdio.h> 
+#include <stdlib.h> 
+#include <string.h> 
+#include "freertos/FreeRTOS.h" 
+#include "freertos/task.h" 
+#include "esp_system.h"
+
+#define ROW_NUM 4 
+#define ACT_NUM 4 
+#define MAX_POSITION 90 // maxima posición (grados) 
+#define MIN_POSITION 0 
+```
+
 # Semana del 11/11
 * Se realizaron las pruebas físicas del código de los encoders para validar que el código realizado funciona como debe.
 * Se realizo la prueba de la generación de la red WiFi por parte del ESP32 y de la conexión de dispositivos a la misma.
