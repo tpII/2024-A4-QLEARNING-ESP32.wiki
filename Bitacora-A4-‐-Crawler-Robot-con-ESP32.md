@@ -437,14 +437,59 @@ direction_t get_movement_direction() {
 ```
 ***
 # Semana del 18/11
-* 
+* Tras un largo análisis se decide utilizar la representación de las matrices en el Agente Q como matrices bidimensionales en lugar de tridimensionales, donde cada fila que representa un estado se condice con la posición de un par de servos, por ejemplo, el estado A = (servo1=0, servo2=0).
+```c
+typedef struct {
+    float Q[NUM_ESTADOS][NUM_ESTADOS]; // Matriz Q para estados y transiciones
+    float R[NUM_ESTADOS][NUM_ESTADOS]; // Matriz R para recompensas
+    float epsilon; // Tasa de exploración
+    float alpha;   // Tasa de aprendizaje
+    float gamma;   // Factor de descuento
+} Q_Agent;
+```
+* Se presentan problemas de movimiento de los servos
+    Finalmente los problemas surgen de estar trabajando y modificando distintas ramas de código, lo que llevaba a comportamientos no esperados, como movimientos de servos que no eran los indicados por el ESP. Se trata de los #define en servo.h, que tienene efecto sobre las señales PWM que los servomotores manejan para su movimiento. Los valores correctos quedaron:
+```c
+// Definiciones de pulsos para el hombro y el codo
+#define SHOULDER_MAX_PULSE 800
+#define SHOULDER_MID_PULSE 650
+#define SHOULDER_MIN_PULSE 400
+
+#define ELBOW_MAX_PULSE 2100
+#define ELBOW_MID_PULSE 1800
+#define ELBOW_MIN_PULSE 1400
+```
 
 ***
 # Semana del 25/11
-* 
+* Se presentan problemas de ejecución al ejecutar el Q-learning junto a la creación del Access Point. El programa a veces funciona y a veces no, no podemos detectar donde está el problema. 
+* Se evalúa la posibilidad de utilizar los hilos para funciones diferentes (no funcionó).
+* Como si fuera por acto del diablo, al acercarnos a la entrega se nos siguen sumando nuevos problemas, como son el malfuncionamiento de los encoders y la rotura de algunas partes del hardware (servos y eje de las ruedas)
+* Originalmente el modelo de rueda con el que trabajamos está diseñado para utilizarse con motores y cajas reductoras, por lo que no se encuentran disponibles ejes estándar a la venta. Tuvimos que buscar varias opciones que encajen con el orificio del eje de las ruedas y al mismo tiempo permitan el movimiento fluido del robot.
+* Se compró un nuevo servo (que no funcionó), pero la cátedra nos proveyó de 2 nuevos servos para poder continuar trabajando correctamente 💪.
+* Finalmente se pudieron arreglar los problemas de hardware luego de un exhaustivo trabajo en equipo.
 
 ***
 # Semana del 02/12
-* 
+* Finalmente se encuentra el mayor problema en la ejecución del programa, se trata de un error en la alimentación de los encoders que genera muchísimas interrupciones por cada interrupción (del orden de las 60000 😬) y desencadenaba en otros problemas de funcionamiento. Esto se solucionó conectando correctamente el Step-Down de 5v -> 3v, conectandolo de la siguiente manera:
+   -AVCC -> 5v
+   -ASCL -> out encoder1
+   -ASDA -> out encoder2
+   -AGND -> GND
+   -BVCC -> 3v
+   -BSCL -> in esp_encoder1
+   -BSDA -> in esp_encoder2
+   -BGND -> GND
+* Se terminan de optimizar los procesos del sistema  (mover_servos, q_learning)
+* Se elimina el hilo por cuestiones de rendimientos
+* Se realizan los test unitarios correspondientes
+* Se retoca la parte front de la interfaz web para que sea mas agradable e intuitivo.
+* Se limpia el código (eliminan comentarios y funciones innecesarias, se indenta el código...)
 
 ***
+# Semana del 09/12
+* Se realizan las últimas pruebas de funcionamiento del sistema para verificar que todo funcione correctamente antes de la entrega del informe y la presentación.
+* Se toman fotos y realizan videos y capturas de pantalla para documentar lo realizado y que queden de respaldo en caso de algun imprevisto en la muestra.
+* Se finaliza la última revisión y entrega del informe final del proyecto
+* Se realizan algunas modificaciones físicas estéticas para presentar el proyecto lo mejor posible en la exposición final del proyecto.
+
